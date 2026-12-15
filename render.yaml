@@ -1,0 +1,22 @@
+# Render Blueprint: New + -> Blueprint -> pick this repo.
+# Disk requires a paid plan (starter). Remove the "disk" block only if you accept losing history on restart.
+services:
+  - type: web
+    name: invest-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SESSION_ID
+        sync: false          # you type it in the Render dashboard
+      - key: ADMIN_KEY
+        generateValue: true  # optional: used by POST /admin/session
+      - key: ACTIVE_WINDOW
+        value: "08:30-16:30" # IST; delete this line to poll all day
+      - key: DB_PATH
+        value: /data/trades.db
+    disk:
+      name: invest-data
+      mountPath: /data
+      sizeGB: 1
